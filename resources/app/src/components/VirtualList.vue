@@ -17,7 +17,11 @@
           :key="item.workshopid"
           class="virtual-list-item"
         >
-          <Item :data="item" :index="item.originalIndex" />
+          <Item
+            :data="item"
+            :index="item.originalIndex"
+            @showContextMenu="handleShowContextMenu"
+          />
         </div>
       </div>
     </div>
@@ -43,6 +47,8 @@ const props = defineProps({
     default: 2,
   },
 });
+
+const emit = defineEmits(["showContextMenu"]);
 
 const containerRef = ref(null);
 const scrollTop = ref(0);
@@ -108,6 +114,10 @@ const scrollOffset = computed(() => {
 const handleScroll = (e) => {
   scrollTop.value = e.target.scrollTop;
   console.log(startRow.value, endRow.value);
+};
+
+const handleShowContextMenu = (e, data) => {
+  emit("showContextMenu", e, data);
 };
 
 const updateContainerDimensions = () => {

@@ -40,13 +40,13 @@
       "fullScreen": false,
       "alwaysOnTop": false,
       "icon": "/resources/icons/appIcon.png",
-      "enableInspector": false,
       "borderless": true,
       "maximize": false,
       "hidden": false,
       "resizable": true,
       "exitProcessOnClose": true,
-      "useSavedState": false
+      "useSavedState": false,
+      "enableInspector": true
     },
     "browser": {
       "globalVariables": {

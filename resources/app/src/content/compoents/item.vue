@@ -1,5 +1,9 @@
 <template>
-  <div class="item-card" @dblclick="handleDoubleClick(data.type, data.file)">
+  <div
+    class="item-card"
+    @dblclick="handleDoubleClick(data.type, data.file)"
+    @contextmenu.prevent="handleContextMenu"
+  >
     <div class="item-image-wrapper" @dragstart.prevent @selectstart.prevent>
       <LazyImage :src="data.preview" :alt="data.name" />
     </div>
@@ -54,6 +58,8 @@ const props = defineProps({
     default: 0,
   },
 });
+
+const emit = defineEmits(["showContextMenu"]);
 
 const textRef = ref(null);
 const isScrolling = ref(false);
@@ -201,6 +207,11 @@ const handleDoubleClick = (type, file) => {
   handleFolder(file);
 };
 
+// 右键菜单处理 - 通知父组件
+const handleContextMenu = (e) => {
+  emit("showContextMenu", e, props.data);
+};
+
 onUnmounted(() => {
   if (scrollTimer) clearTimeout(scrollTimer);
   if (pauseTimer) clearTimeout(pauseTimer);
@@ -322,10 +333,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border-color);
 }
 
 .option-btn:hover {
   background: var(--bg-hover);
+}
+.option-btn:active {
+  background: var(--bg-tertiary);
 }
 
 .option-btn svg {
@@ -335,5 +350,62 @@ onUnmounted(() => {
 
 .option-btn.pinned {
   color: #007bff;
+}
+
+/* 右键菜单样式 */
+.context-menu {
+  position: fixed;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  min-width: 160px;
+  z-index: 10000;
+  overflow: hidden;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+  text-align: left;
+}
+
+.menu-item:hover {
+  background: var(--bg-tertiary);
+}
+
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 0;
+}
+
+/* 右键菜单动画 */
+.menu-enter-active,
+.menu-leave-active {
+  transition: all 0.15s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: scale(0.95) translateY(-4px);
 }
 </style>

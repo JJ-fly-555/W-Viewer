@@ -1,6 +1,10 @@
 <template>
   <div class="content" @click="handleContentClick">
-    <VirtualList :wallpaperList="wallpaperFilterList" :item-height="390" />
+    <VirtualList
+      :wallpaperList="wallpaperFilterList"
+      :item-height="390"
+      @showContextMenu="handleShowContextMenu"
+    />
   </div>
 </template>
 
@@ -10,11 +14,16 @@ import VirtualList from "../components/VirtualList.vue";
 import { window, app, os, filesystem, storage } from "@neutralinojs/lib";
 import Message from "../utils/message";
 
-const emit = defineEmits(["refresh", "contentClick"]);
+const emit = defineEmits(["refresh", "contentClick", "showContextMenu"]);
 
 const handleContentClick = () => {
   emit("contentClick");
 };
+
+const handleShowContextMenu = (e, data) => {
+  emit("showContextMenu", e, data);
+};
+
 const props = defineProps({
   filters: {
     type: Object,
@@ -92,7 +101,6 @@ const wallpaperFilterList = computed(() => {
 defineExpose({
   handleRefresh,
 });
-
 </script>
 
 <style scoped>

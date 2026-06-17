@@ -8,46 +8,110 @@
 
         <div class="menu-controls">
           <button class="control-btn file" @click="handleFile" title="选择文件">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <svg
+              class="menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path
-                d="M3 8L9.00319 2H19.9978C20.5513 2 21 2.45531 21 2.9918V21.0082C21 21.556 20.5551 22 20.0066 22H3.9934C3.44476 22 3 21.5501 3 20.9932V8ZM10 4V9H5V20H19V4H10Z">
-              </path>
+                d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+              />
             </svg>
           </button>
-          <button class="control-btn refresh" @click="handleRefresh" title="刷新列表">
+          <button
+            class="control-btn refresh"
+            @click="handleRefresh"
+            title="刷新列表"
+          >
             <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M12 4C9.4095 4 7.10606 5.23053 5.64274 7.14274L8 9.5H2V3.5L4.21863 5.71863C6.05061 3.452 8.85558 2 12 2 17.5228 2 22 6.47715 22 12H20C20 7.58172 16.4183 4 12 4ZM4 12C4 16.4183 7.58172 20 12 20 14.5905 20 16.894 18.7695 18.3573 16.8573L16 14.5 22 14.5V20.5L19.7814 18.2814C17.9494 20.548 15.1444 22 12 22 6.47715 22 2 17.5228 2 12H4Z">
-              </path>
+                d="M12 4C9.4095 4 7.10606 5.23053 5.64274 7.14274L8 9.5H2V3.5L4.21863 5.71863C6.05061 3.452 8.85558 2 12 2 17.5228 2 22 6.47715 22 12H20C20 7.58172 16.4183 4 12 4ZM4 12C4 16.4183 7.58172 20 12 20 14.5905 20 16.894 18.7695 18.3573 16.8573L16 14.5 22 14.5V20.5L19.7814 18.2814C17.9494 20.548 15.1444 22 12 22 6.47715 22 2 17.5228 2 12H4Z"
+              ></path>
             </svg>
           </button>
-          <button class="control-btn toggle-theme" @click="toggleTheme" title="切换主题">
-            <svg v-if="!isDark" class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <button
+            class="control-btn toggle-theme"
+            @click="toggleTheme"
+            title="切换主题"
+          >
+            <svg
+              v-if="!isDark"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
               <path
-                d="M12 21.9967C6.47715 21.9967 2 17.5196 2 11.9967C2 6.47386 6.47715 1.9967 12 1.9967C17.5228 1.9967 22 6.47386 22 11.9967C22 17.5196 17.5228 21.9967 12 21.9967ZM5.32889 16.422C6.76378 18.5675 9.20868 19.9803 11.9836 19.9803C16.4018 19.9803 19.9836 16.3985 19.9836 11.9803C19.9836 9.2053 18.5707 6.76034 16.4251 5.32547C17.2705 8.35324 16.5025 11.7369 14.1213 14.1181C11.7401 16.4993 8.3566 17.2672 5.32889 16.422Z">
-              </path>
+                d="M12 21.9967C6.47715 21.9967 2 17.5196 2 11.9967C2 6.47386 6.47715 1.9967 12 1.9967C17.5228 1.9967 22 6.47386 22 11.9967C22 17.5196 17.5228 21.9967 12 21.9967ZM5.32889 16.422C6.76378 18.5675 9.20868 19.9803 11.9836 19.9803C16.4018 19.9803 19.9836 16.3985 19.9836 11.9803C19.9836 9.2053 18.5707 6.76034 16.4251 5.32547C17.2705 8.35324 16.5025 11.7369 14.1213 14.1181C11.7401 16.4993 8.3566 17.2672 5.32889 16.422Z"
+              ></path>
             </svg>
             <svg v-else class="icon" viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M12 21.9967C6.47715 21.9967 2 17.5196 2 11.9967C2 6.47386 6.47715 1.9967 12 1.9967C17.5228 1.9967 22 6.47386 22 11.9967C22 17.5196 17.5228 21.9967 12 21.9967ZM12 19.9967C16.4183 19.9967 20 16.415 20 11.9967C20 7.57843 16.4183 3.9967 12 3.9967C7.58172 3.9967 4 7.57843 4 11.9967C4 16.415 7.58172 19.9967 12 19.9967ZM7.00035 15.316C9.07995 15.1646 11.117 14.2939 12.7071 12.7038C14.2972 11.1137 15.1679 9.07666 15.3193 6.99706C15.6454 7.21408 15.955 7.46642 16.2426 7.75406C18.5858 10.0972 18.5858 13.8962 16.2426 16.2393C13.8995 18.5825 10.1005 18.5825 7.75736 16.2393C7.46971 15.9517 7.21738 15.6421 7.00035 15.316Z">
-              </path>
+                d="M12 21.9967C6.47715 21.9967 2 17.5196 2 11.9967C2 6.47386 6.47715 1.9967 12 1.9967C17.5228 1.9967 22 6.47386 22 11.9967C22 17.5196 17.5228 21.9967 12 21.9967ZM12 19.9967C16.4183 19.9967 20 16.415 20 11.9967C20 7.57843 16.4183 3.9967 12 3.9967C7.58172 3.9967 4 7.57843 4 11.9967C4 16.415 7.58172 19.9967 12 19.9967ZM7.00035 15.316C9.07995 15.1646 11.117 14.2939 12.7071 12.7038C14.2972 11.1137 15.1679 9.07666 15.3193 6.99706C15.6454 7.21408 15.955 7.46642 16.2426 7.75406C18.5858 10.0972 18.5858 13.8962 16.2426 16.2393C13.8995 18.5825 10.1005 18.5825 7.75736 16.2393C7.46971 15.9517 7.21738 15.6421 7.00035 15.316Z"
+              ></path>
             </svg>
           </button>
-          <button :class="{ pushpin: isPinned, 'control-btn': true }" @click="handlePushpin" title="固定窗口">
-            <svg v-if="!isPinned" class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <button
+            :class="{ pushpin: isPinned, 'control-btn': true }"
+            @click="handlePushpin"
+            title="固定窗口"
+          >
+            <svg
+              v-if="!isPinned"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
               <path
-                d="M18 3V5H17V11L19 14V16H13V23H11V16H5V14L7 11V5H6V3H18ZM9 5V11.6056L7.4037 14H16.5963L15 11.6056V5H9Z">
-              </path>
+                d="M18 3V5H17V11L19 14V16H13V23H11V16H5V14L7 11V5H6V3H18ZM9 5V11.6056L7.4037 14H16.5963L15 11.6056V5H9Z"
+              ></path>
             </svg>
             <svg v-else class="icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 3V5H17V11L19 14V16H13V23H11V16H5V14L7 11V5H6V3H18Z"></path>
+              <path
+                d="M18 3V5H17V11L19 14V16H13V23H11V16H5V14L7 11V5H6V3H18Z"
+              ></path>
             </svg>
           </button>
-          <button :class="{ active: isFiltering, 'control-btn': true, filter: true }" @click="handleFilter"
-            title="条件筛选">
-            <svg v-if="!isFiltering" class="icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M21 4V6H20L15 13.5V22H9V13.5L4 6H3V4H21ZM6.4037 6L11 12.8944V20H13V12.8944L17.5963 6H6.4037Z">
-              </path>
+          <button
+            :class="{
+              'control-btn': true,
+              'delete-confirm': true,
+              active: !deleteConfirmEnabled,
+            }"
+            @click="handleDeleteConfirm"
+            title="删除确认"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--text-primary)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              <line x1="10" y1="11" x2="10" y2="17" />
+              <line x1="14" y1="11" x2="14" y2="17" />
+            </svg>
+          </button>
+          <button
+            :class="{ active: isFiltering, 'control-btn': true, filter: true }"
+            @click="handleFilter"
+            title="条件筛选"
+          >
+            <svg
+              v-if="!isFiltering"
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M21 4V6H20L15 13.5V22H9V13.5L4 6H3V4H21ZM6.4037 6L11 12.8944V20H13V12.8944L17.5963 6H6.4037Z"
+              ></path>
             </svg>
             <svg v-else class="icon" viewBox="0 0 24 24" fill="currentColor">
               <path d="M21 4V6H20L14 15V22H10V15L4 6H3V4H21Z"></path>
@@ -62,18 +126,27 @@
           </svg>
         </button>
         <button class="control-btn maximize" @click="handleMaximize">
-          <svg v-if="isMaximized" class="icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18 7H22V9H16V3H18V7ZM8 9H2V7H6V3H8V9ZM18 17V21H16V15H22V17H18ZM8 15V21H6V17H2V15H8Z"></path>
+          <svg
+            v-if="isMaximized"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M18 7H22V9H16V3H18V7ZM8 9H2V7H6V3H8V9ZM18 17V21H16V15H22V17H18ZM8 15V21H6V17H2V15H8Z"
+            ></path>
           </svg>
           <svg v-else class="icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z"></path>
+            <path
+              d="M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z"
+            ></path>
           </svg>
         </button>
         <button class="control-btn close" @click="handleClose">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
             <path
-              d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z">
-            </path>
+              d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z"
+            ></path>
           </svg>
         </button>
       </div>
@@ -88,7 +161,12 @@
             <h4 class="filter-title">排序</h4>
             <div class="sort-select-wrapper">
               <select v-model="sortBy" class="sort-select">
-                <option v-for="sort in sortOptions" :key="sort.value" :value="sort.value" class="sort-select-option">
+                <option
+                  v-for="sort in sortOptions"
+                  :key="sort.value"
+                  :value="sort.value"
+                  class="sort-select-option"
+                >
                   {{ sort.label }}
                 </option>
               </select>
@@ -99,8 +177,12 @@
               </div>
             </div>
             <div class="sort-direction">
-              <button class="direction-btn" @click="handleChangeSort" :title="sortOrder === 'desc' ? '降序' : '升序'"
-                :class="{ change: sortOrder === 'desc' }">
+              <button
+                class="direction-btn"
+                @click="handleChangeSort"
+                :title="sortOrder === 'desc' ? '降序' : '升序'"
+                :class="{ change: sortOrder === 'desc' }"
+              >
                 <svg class="icon" viewBox="7 7 10 10" fill="currentColor">
                   <path d="M7 14l5-5 5 5H7z" />
                 </svg>
@@ -116,8 +198,16 @@
             <div class="filter-section">
               <h4 class="filter-title">类型筛选</h4>
               <div class="filter-options">
-                <label v-for="type in filterTypes" :key="type.value" class="filter-option">
-                  <input type="checkbox" v-model="selectedTypes" :value="type.value" />
+                <label
+                  v-for="type in filterTypes"
+                  :key="type.value"
+                  class="filter-option"
+                >
+                  <input
+                    type="checkbox"
+                    v-model="selectedTypes"
+                    :value="type.value"
+                  />
                   <span>{{ type.label }}</span>
                 </label>
               </div>
@@ -126,8 +216,16 @@
             <div class="filter-section">
               <h4 class="filter-title">评级筛选</h4>
               <div class="filter-options">
-                <label v-for="ageCategory in filterAgeCategories" :key="ageCategory.value" class="filter-option">
-                  <input type="checkbox" v-model="selectedAgeCategories" :value="ageCategory.value" />
+                <label
+                  v-for="ageCategory in filterAgeCategories"
+                  :key="ageCategory.value"
+                  class="filter-option"
+                >
+                  <input
+                    type="checkbox"
+                    v-model="selectedAgeCategories"
+                    :value="ageCategory.value"
+                  />
                   <span>{{ ageCategory.label }}</span>
                 </label>
               </div>
@@ -141,6 +239,15 @@
         </div>
       </div>
     </Transition>
+
+    <!-- 删除确认设置弹窗 -->
+    <Modal
+      :visible="showDeleteConfirmModal"
+      :title="deleteConfirmModalTitle"
+      :content="deleteConfirmModalContent"
+      @confirm="confirmDeleteConfirm"
+      @cancel="cancelDeleteConfirm"
+    />
   </div>
 </template>
 
@@ -149,15 +256,59 @@ import { window, app, os, filesystem, storage } from "@neutralinojs/lib";
 import { useTheme } from "../composables/useTheme";
 import Logo from "../../../icons/appIcon.png";
 import { ref, onMounted } from "vue";
+import Modal from "../components/Modal.vue";
+import Message from "../utils/message";
 
 const { isDark, toggleTheme } = useTheme();
 
 const props = defineProps({
   refresh: {
     type: Function,
-    default: () => { },
+    default: () => {},
   },
 });
+
+// 删除确认相关状态
+const deleteConfirmEnabled = ref(false);
+const showDeleteConfirmModal = ref(false);
+
+// 删除确认模态框内容
+const deleteConfirmModalTitle = ref("删除确认");
+const deleteConfirmModalContent = ref("删除时，不再进行弹窗提醒");
+
+// 初始化时读取参数
+const initDeleteConfirm = async () => {
+  const value = await storage.getData("deleteConfirmEnabled");
+  deleteConfirmEnabled.value = value ? JSON.parse(value) : false;
+};
+
+// 处理删除确认按钮点击
+const handleDeleteConfirm = async () => {
+  if (!deleteConfirmEnabled.value) {
+    // 当前为false，点击后改为true
+    deleteConfirmEnabled.value = true;
+    await storage.setData("deleteConfirmEnabled", JSON.stringify(true));
+    emit("deleteConfirmChange", true);
+    Message.show("修改成功：删除前将进行二次确认");
+  } else {
+    // 当前为true，显示提示框
+    showDeleteConfirmModal.value = true;
+  }
+};
+
+// 确认删除确认设置
+const confirmDeleteConfirm = async () => {
+  deleteConfirmEnabled.value = false;
+  await storage.setData("deleteConfirmEnabled", JSON.stringify(false));
+  showDeleteConfirmModal.value = false;
+  emit("deleteConfirmChange", false);
+  Message.show("修改成功：删除前将不会进行二次确认");
+};
+
+// 取消删除确认设置
+const cancelDeleteConfirm = () => {
+  showDeleteConfirmModal.value = false;
+};
 
 const handleDragStart = async (e) => {
   if (e.button !== 0) return;
@@ -217,6 +368,7 @@ onMounted(async () => {
   sortBy.value = (await storage.getData("sort_by")) || "subscriptiondate";
   sortOrder.value = (await storage.getData("sort_order")) || "desc";
   applyFilters();
+  await initDeleteConfirm();
 });
 const handleRefresh = async () => {
   // TODO: 实现刷新功能
@@ -292,7 +444,7 @@ const applyFilters = async () => {
   await storage.setData("sort_order", sortOrder.value);
 };
 
-const emit = defineEmits(["applyFilters"]);
+const emit = defineEmits(["applyFilters", "deleteConfirmChange"]);
 
 // 对外暴露方法，供父组件调用以关闭筛选菜单
 defineExpose({
@@ -378,6 +530,14 @@ defineExpose({
 }
 
 .control-btn.filter.active {
+  background: var(--bg-tertiary);
+}
+
+.control-btn.delete-confirm:hover {
+  background: var(--bg-tertiary);
+}
+
+.control-btn.delete-confirm.active {
   background: var(--bg-tertiary);
 }
 
