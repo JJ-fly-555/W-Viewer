@@ -322,10 +322,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border-color);
 }
 
 .option-btn:hover {
   background: var(--bg-hover);
+}
+.option-btn:active {
+  background: var(--bg-tertiary);
 }
 
 .option-btn svg {

@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="app-container" @contextmenu.prevent>
     <!-- <div
       class="resize-handle resize-n"
       @mousedown="(e) => startResize(e, 'n')"
@@ -34,10 +34,18 @@
     ></div> -->
 
     <div>
-      <Title ref="titleRef" :refresh="handleRefresh" @applyFilters="applyFilters" />
+      <Title
+        ref="titleRef"
+        :refresh="handleRefresh"
+        @applyFilters="applyFilters"
+      />
     </div>
     <div style="flex: 1">
-      <Content ref="contentRef" :filters="filters" @contentClick="onContentClick" />
+      <Content
+        ref="contentRef"
+        :filters="filters"
+        @contentClick="onContentClick"
+      />
     </div>
   </div>
 </template>
